@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delito del Día - Repaso de Derecho Penal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            transition: var(--transition);
+        }
+        
+        body.dark-mode {
+            background-color: #1a1a2e;
+            color: var(--light);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        h1 {
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        body.dark-mode .filter-section,
+        body.dark-mode .delito-card,
+        body.dark-mode .glosario,
+        body.dark-mode .stats-card {
+            background-color: #2d3436;
+            color: var(--light);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .filter-option {
+            background-color: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-option.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .delito-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .delito-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e8e8e8;
+            padding-bottom: 15px;
+        }
+        
+        .delito-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+        
+        .delito-nombre {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        body.dark-mode .delito-nombre {
+            color: var(--light);
+        }
+        
+        .delito-articulo {
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-left: 4px solid var(--secondary);
+            margin-bottom: 20px;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        body.dark-mode .delito-articulo {
+            background-color: #34495e;
+        }
+        
+        .delito-seccion {
+            margin-bottom: 20px;
+        }
+        
+        .delito-seccion h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        body.dark-mode .delito-seccion h3 {
+            color: var(--light);
+        }
+        
+        .delito-seccion ul {
+            padding-left: 20px;
+        }
+        
+        .delito-seccion li {
+            margin-bottom: 8px;
+        }
+        
+        .ejemplo {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--success);
+        }
+        
+        body.dark-mode .ejemplo {
+            background-color: #34495e;
+        }
+        
+        .botones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        button {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        button.secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        body.dark-mode button.secondary {
+            background-color: #34495e;
+            color: var(--light);
+        }
+        
+        button.accent {
+            background-color: var(--accent);
+        }
+        
+        button.accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .glosario {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+            display: none;
+            transition: var(--transition);
+        }
+        
+        .glosario h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        body.dark-mode .glosario h3 {
+            color: var(--light);
+        }
+        
+        .termino {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .termino:last-child {
+            border-bottom: none;
+        }
+        
+        .stats-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+            display: none;
+            transition: var(--transition);
+        }
+        
+        .stats-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        body.dark-mode .stats-card h3 {
+            color: var(--light);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--light);
+        }
+        
+        body.dark-mode .stat-item {
+            background-color: #34495e;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        body.dark-mode footer {
+            color: #bdc3c7;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .modo-estudio {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--warning);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .delito-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .delito-icon {
+                margin-bottom: 15px;
+            }
+            
+            .botones {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 1px dotted #ccc;
+            cursor: help;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .flashcard .contenido {
+            display: none;
+        }
+        
+        .flashcard.activo .contenido {
+            display: block;
+        }
+        
+        .flashcard.activo .prompt {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Delito del Día</h1>
+            <p>Repaso diario de Derecho Penal - Parte Especial</p>
+            <button class="theme-toggle" id="theme-toggle">🌙</button>
+        </header>
+        
+        <div class="controls">
+            <button id="btn-filtrar"><i class="fas fa-filter"></i> Filtrar delitos</button>
+            <button id="btn-estadisticas"><i class="fas fa-chart-bar"></i> Ver estadísticas</button>
+            <button id="btn-modo-estudio" class="secondary"><i class="fas fa-graduation-cap"></i> Modo estudio</button>
+            <button id="btn-aleatorio" class="accent"><i class="fas fa-random"></i> Delito aleatorio</button>
+        </div>
+        
+        <div class="filter-section" id="filter-section">
+            <h3>Filtrar por categoría:</h3>
+            <div class="filter-options">
+                <div class="filter-option active" data-categoria="todos">Todos</div>
+                <div class="filter-option" data-categoria="personas">Contra las personas</div>
+                <div class="filter-option" data-categoria="propiedad">Contra la propiedad</div>
+                <div class="filter-option" data-categoria="publica">Contra la cosa pública</div>
+                <div class="filter-option" data-categoria="sexuales">Delitos sexuales</div>
+                <div class="filter-option" data-categoria="honor">Contra el honor</div>
+                <div class="filter-option" data-categoria="seguridad">Contra la seguridad pública</div>
+                <div class="filter-option" data-categoria="familia">Contra la familia</div>
+                <div class="filter-option" data-categoria="fe">Contra la fe pública</div>
+            </div>
+        </div>
+        
+        <div class="modo-estudio" id="modo-estudio">
+            <p><i class="fas fa-info-circle"></i> Modo de estudio activado. Haz clic en cada sección para revelar la información.</p>
+        </div>
+        
+        <main>
+            <div class="delito-card">
+                <div class="delito-header">
+                    <div class="delito-icon">⚖️</div>
+                    <h2 class="delito-nombre" id="delito-nombre">Homicidio</h2>
+                </div>
+                
+                <div class="delito-articulo">
+                    <strong>Artículo:</strong> <span id="delito-articulo">79 del Código Penal Argentino</span>
+                </div>
+                
+                <div class="delito-seccion flashcard" id="elementos-card">
+                    <div class="prompt"><button class="secondary"><i class="fas fa-eye"></i> Mostrar elementos del tipo penal</button></div>
+                    <div class="contenido">
+                        <h3>Elementos del tipo penal</h3>
+                        <ul id="delito-elementos">
+                            <li>Conducta: Matar a alguien</li>
+                            <li>Resultado: Muerte de una persona</li>
+                            <li>Nexo causal: Relación de causalidad entre la conducta y el resultado</li>
+                            <li>Imputación objetiva: El resultado debe ser imputable al autor</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="delito-seccion flashcard" id="pena-card">
+                    <div class="prompt"><button class="secondary"><i class="fas fa-eye"></i> Mostrar pena o sanción</button></div>
+                    <div class="contenido">
+                        <h3>Pena o sanción</h3>
+                        <p id="delito-pena">Reclusión o prisión de 8 a 25 años</p>
+                    </div>
+                </div>
+                
+                <div class="delito-seccion flashcard" id="ejemplo-card">
+                    <div class="prompt"><button class="secondary"><i class="fas fa-eye"></i> Mostrar ejemplo práctico</button></div>
+                    <div class="contenido">
+                        <h3>Ejemplo práctico</h3>
+                        <div class="ejemplo" id="delito-ejemplo">
+                            <p>Juan discute con su vecino и, en un arranque de ira, lo golpea con un objeto contundente causándole la muerte. La conducta de Juan se subsume en el tipo penal del homicidio ya que realizó una acción tendiente a quitarle la vida a otra persona, lográndolo efectivamente.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="botones">
+                    <button id="btn-glosario"><i class="fas fa-book"></i> Ver glosario relacionado</button>
+                    <button id="btn-compartir" class="secondary"><i class="fas fa-share-alt"></i> Compartir</button>
+                    <button id="btn-siguiente"><i class="fas fa-forward"></i> Siguiente delito</button>
+                </div>
+            </div>
+            
+            <div class="glosario" id="glosario">
+                <h3>Términos relacionados con el delito del día</h3>
+                <div class="termino">
+                    <strong>Dolo:</strong> Voluntad consciente dirigida a la comisión del acto que la ley describe como delito.
+                </div>
+                <div class="termino">
+                    <strong>Culpabilidad:</strong> Reprochabilidad de la conducta antijurídica, fundada en que su autor la realizó con capacidad de culpabilidad.
+                </div>
+                <div class="termino">
+                    <strong>Antijuridicidad:</strong> Contrariedad del acto con el ordenamiento jurídico en su conjunto.
+                </div>
+            </div>
+            
+            <div class="stats-card" id="stats-card">
+                <h3>Estadísticas de estudio</h3>
+                <p>Llevas repasados:</p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Delitos hoy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">84</div>
+                        <div class="stat-label">Delitos esta semana</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Áreas reforzadas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Precisión</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Herramienta de repaso para Derecho Penal - Parte Especial</p>
+            <p>Facultad de Derecho - Ayudante de Cátedra</p>
+        </footer>
+    </div>
+
+    <script>
+        // Base de datos ampliada de delitos (ejemplos)
+        const delitos = [
+            // Delitos contra las personas
+            {
+                nombre: "Homicidio Simple",
+                articulo: "79 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Matar a alguien",
+                    "Resultado: Muerte de una persona",
+                    "Nexo causal: Relación de causalidad entre la conducta y el resultado",
+                    "Imputación objetiva: El resultado debe ser imputable al autor"
+                ],
+                pena: "Reclusión o prisión de 8 a 25 años",
+                ejemplo: "Juan discute con su vecino y, en un arranque de ira, lo golpea con un objeto contundente causándole la muerte. La conducta de Juan se subsume en el tipo penal del homicidio ya que realizó una acción tendiente a quitarle la vida a otra persona, lográndolo efectivamente.",
+                icono: "⚖️",
+                categoria: "personas"
+            },
+            {
+                nombre: "Homicidio Agravado",
+                articulo: "80 del Código Penal Argentino",
+                elementos: [
+                    "Elementos base del homicidio",
+                    "Agravantes: Por alevosía, ensañamiento, precio/recompensa, etc.",
+                    "Pluralidad de agravantes posibles",
+                    "Mayor reprochabilidad de la conducta"
+                ],
+                pena: "Prisión perpetua",
+                ejemplo: "Un sujeto contrata a un sicario para matar a su socio comercial, ofreciéndole una suma de dinero. El homicidio se agrava por mediar precio/recompensa.",
+                icono: "⚖️",
+                categoria: "personas"
+            },
+            {
+                nombre: "Homicidio Preterintencional",
+                articulo: "95 del Código Penal Argentino",
+                elementos: [
+                    "Resultado más grave que el querido",
+                    "Comisión de un delito menos grave",
+                    "Resultado muerte no querido",
+                    "Relación de causalidad"
+                ],
+                pena: "Prisión de 3 a 6 años",
+                ejemplo: "Una persona golpea a otra con intención de lastimarla, pero sin querer causarle la muerte. Sin embargo, la víctima muere a consecuencia de los golpes.",
+                icono: "⚖️",
+                categoria: "personas"
+            },
+            {
+                nombre: "Lesiones Leves",
+                articulo: "89 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Ocasionar un daño en el cuerpo o salud de otra persona",
+                    "Resultado: Daño corporal o menoscabo en la salud de corta duración",
+                    "Nexo causal: Relación entre la conducta y el resultado lesivo",
+                    "Bien jurídico protegido: Integridad corporal y salud"
+                ],
+                pena: "Prisión de 1 mes a 2 años",
+                ejemplo: "En una discusión de tránsito, Pedro golpea a Carlos fracturándole la nariz. La acción de Pedro configura el delito de lesiones ya que causó un daño corporal a Carlos.",
+                icono: "🏥",
+                categoria: "personas"
+            },
+            {
+                nombre: "Lesiones Graves",
+                articulo: "91 del Código Penal Argentino",
+                elementos: [
+                    "Daño que pone en peligro la vida",
+                    "Incapacidad por más de 30 días",
+                    "Inutilización permanente de un órgano",
+                    "Debe mediar dolo directo o eventual"
+                ],
+                pena: "Prisión de 2 to 6 años",
+                ejemplo: "En una riña, un sujeto golpea a otro con un bate de béisbol, causándole la pérdida de un ojo. La lesión es grave por la inutilización permanente de un órgano.",
+                icono: "🏥",
+                categoria: "personas"
+            },
+            {
+                nombre: "Abandono de Personas",
+                articulo: "106 del Código Penal Argentino",
+                elementos: [
+                    "Abandono de una persona que se debía cuidar",
+                    "Situación de peligro para la víctima",
+                    "Relación de garante del autor",
+                    "Resultado: Peligro concreto para la víctima"
+                ],
+                pena: "Prisión de 6 meses a 2 años",
+                ejemplo: "Una niñera abandona a un niño de 3 años en un parque público para ir a encontrarse con amigos. Su conducta configura abandono de personas.",
+                icono: "🚸",
+                categoria: "personas"
+            },
+            {
+                nombre: "Aborto",
+                articulo: "85 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Interrumpir el embarazo",
+                    "Resultado: Muerte del feto",
+                    "Sin consentimiento de la mujer o más allá de los plazos legales",
+                    "Dolo de abortar"
+                ],
+                pena: "Prisión de 3 a 10 años",
+                ejemplo: "Un médico realiza un aborto a una mujer sin su consentimiento, aprovechando que está bajo anestesia por otra intervención.",
+                icono: "🚫",
+                categoria: "personas"
+            },
+            {
+                nombre: "Instigación al Suicidio",
+                articulo: "83 del Código Penal Argentino",
+                elementos: [
+                    "Instigar a otro a cometer suicidio",
+                    "Mediante manipulación, engaño o aprovechamiento de vulnerabilidad",
+                    "Relación causal entre la instigación y el suicidio",
+                    "Dolo de instigar al suicidio"
+                ],
+                pena: "Prisión de 1 a 4 años",
+                ejemplo: "Un sujeto manipula a su pareja deprimida para que se suicide, convenciéndola de que es la única solución a sus problemas.",
+                icono: "💔",
+                categoria: "personas"
+            },
+            
+            // Delitos contra la propiedad
+            {
+                nombre: "Hurto Simple",
+                articulo: "162 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Apoderarse de una cosa mueble ajena",
+                    "Sin fuerza en las cosas ni violencia en las personas",
+                    "Ánimo de lucro: Intención de obtener un beneficio económico",
+                    "Cosa mueble: Objeto corporal susceptible de ser apropiado"
+                ],
+                pena: "Prisión de 1 mes a 2 años",
+                ejemplo: "María entra a una tienda y, aprovechando un descuido del vendedor, se lleva un perfume sin pagar por él. Su acción constituye hurto porque se apoderó de un bien ajeno sin emplear fuerza ni violencia.",
+                icono: "🛍️",
+                categoria: "propiedad"
+            },
+            {
+                nombre: "Robo Simple",
+                articulo: "164 del Código Penal Argentino",
+                elementos: [
+                    "Apoderamiento de cosa mueble ajena",
+                    "Empleo de fuerza en las cosas o violencia en las personas",
+                    "Ánimo de lucro",
+                    "Cosas muebles ajenas"
+                ],
+                pena: "Prisión de 2 a 6 años",
+                ejemplo: "Un delincuente amenaza a una persona con un arma para que le entregue su billetera y teléfono celular. La acción constituye robo por mediar violencia en las personas.",
+                icono: "🔫",
+                categoria: "propiedad"
+            },
+            {
+                nombre: "Robo Calificado",
+                articulo: "166 del Código Penal Argentino",
+                elementos: [
+                    "Elementos base del robo",
+                    "Agravantes: En banda, con armas, en despoblado, etc.",
+                    "Pluralidad de agravantes posibles",
+                    "Mayor peligrosidad del hecho"
+                ],
+                pena: "Prisión de 5 a 10 años",
+                ejemplo: "Tres sujetos armados asaltan un banco en horario de atención al público, amenazando a empleados y clientes. El robo se agrava por la pluralidad de agravantes.",
+                icono: "🔫",
+                categoria: "propiedad"
+            },
+            {
+                nombre: "Estafa",
+                articulo: "172 del Código Penal Argentino",
+                elementos: [
+                    "Engaño: Utilización de ardid o artificio para producir error en la víctima",
+                    "Error: La víctima actúa equivocadamente a causa del engaño",
+                    "Actuación de la víctima: Entrega voluntaria de bienes o valores",
+                    "Perjuicio patrimonial: Daño económico para la víctima"
+                ],
+                pena: "Prisión de 1 mes a 6 años",
+                ejemplo: "Laura se hace pasar por empleada bancaria y convence a Roberto para que revele sus claves de acceso, tras lo cual vacía su cuenta. Esta acción constituye estafa por el engaño y el perjuicio patrimonial causado.",
+                icono: "💳",
+                categoria: "propiedad"
+            },
+            {
+                nombre: "Usurpación",
+                articulo: "181 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Apoderamiento de inmueble ajeno",
+                    "Violencia o intimidación para mantener la tenencia",
+                    "Inmueble: Bien raíz (casa, terreno, etc.)",
+                    "Ánimo de adueñarse"
+                ],
+                pena: "Prisión de 1 a 6 años",
+                ejemplo: "Un grupo de personas fuerza la entrada a una casa deshabitada, cambia las cerraduras y se instala en ella, resistiéndose al desalojo. Su conducta configura usurpación.",
+                icono: "🏠",
+                categoria: "propiedad"
+            },
+            {
+                nombre: "Daño",
+                articulo: "183 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Destruir, inutilizar o hacer desaparecer cosa ajena",
+                    "Daño efectivo al bien",
+                    "Cosa mueble o inmueble",
+                    "Ánimo de dañar (dolo)"
+                ],
+                pena: "Prisión de 1 mes a 2 años",
+                ejemplo: "Un vecino, en un acto de venganza, pincha las ruedas del automóvil de otro y raya la pintura con una llave. Su acción constituye daño por destruir/inutilizar cosa ajena.",
+                icono: "🔨",
+                categoria: "propiedad"
+            },
+            {
+                nombre: "Apropiación Ilícita",
+                articulo: "173 del Código Penal Argentino",
+                elementos: [
+                    "Posesión legítima inicial de la cosa",
+                    "Conversión posesión en propiedad",
+                    "Negación de restitución",
+                    "Ánimo de apropiarse indebidamente"
+                ],
+                pena: "Prisión de 1 mes a 6 años",
+                ejemplo: "Un depositario se niega a devolver un vehículo que le fue entregado en guarda, alegando que ahora es de su propiedad.",
+                icono: "💰",
+                categoria: "propiedad"
+            },
+            {
+                nombre: "Extorsión",
+                articulo: "168 del Código Penal Argentino",
+                elementos: [
+                    "Amenaza para causar mal a la víctima o su familia",
+                    "Finalidad: Obtener una ventaja patrimonial indebida",
+                    "Intimidación suficiente para doblegar la voluntad",
+                    "Entrega de bienes o dinero por parte de la víctima"
+                ],
+                pena: "Prisión de 5 a 10 años",
+                ejemplo: "Un sujeto amenaza con divulgar información comprometedora sobre una persona a menos que le pague una suma de dinero.",
+                icono: "😰",
+                categoria: "propiedad"
+            },
+            
+            // Delitos contra la cosa pública
+            {
+                nombre: "Cohecho",
+                articulo: "256 del Código Penal Argentino",
+                elementos: [
+                    "Sujeto activo: Funcionario público",
+                    "Sujeto pasivo: Administración pública",
+                    "Conducta: Solicitar o recibir dádivas o favores",
+                    "Finalidad: Realizar un acto contrario a sus deberes oficiales"
+                ],
+                pena: "Prisión de 1 a 6 años e inhabilitación especial perpetua",
+                ejemplo: "Un inspector municipal solicita dinero a un comerciante a cambio de omitir una infracción en su informe. Esta conducta configura cohecho por parte del funcionario público.",
+                icono: "💰",
+                categoria: "publica"
+            },
+            {
+                nombre: "Peculado",
+                articulo: "260 del Código Penal Argentino",
+                elementos: [
+                    "Sujeto activo: Funcionario público",
+                    "Objeto: Apropiación de caudales públicos",
+                    "Abuso de funciones públicas",
+                    "Perjuicio al erario público"
+                ],
+                pena: "Prisión de 2 a 6 años e inhabilitación especial perpetua",
+                ejemplo: "Un funcionario de la administración tributaria se apropia de dinero recaudado por impuestos, alterando los registros contables. Su conducta constituye peculado.",
+                icono: "💰",
+                categoria: "publica"
+            },
+            {
+                nombre: "Malversación de Caudales Públicos",
+                articulo: "261 del Código Penal Argentino",
+                elementos: [
+                    "Funcionario público como autor",
+                    "Aplicación de fondos públicos a fines distintos de los destinados",
+                    "Desvío de partida presupuestaria",
+                    "Perjuicio a la administración pública"
+                ],
+                pena: "Prisión de 1 a 6 años e inhabilitación especial",
+                ejemplo: "Un intendente utiliza fondos destinados a la construcción de un hospital para financiar su campaña política. Esta acción constituye malversación de caudales públicos.",
+                icono: "💰",
+                categoria: "publica"
+            },
+            {
+                nombre: "Abuso de Autoridad",
+                articulo: "248 del Código Penal Argentino",
+                elementos: [
+                    "Sujeto activo: Funcionario público",
+                    "Abuso de sus funciones",
+                    "Arbitrariedad en el acto",
+                    "Lesión a derechos particulares"
+                ],
+                pena: "Prisión de 1 mes a 2 años e inhabilitación especial",
+                ejemplo: "Un policía detiene a una persona sin causa justificada y la mantiene incomunicada por varias horas. Su conducta configura abuso de autoridad.",
+                icono: "👮",
+                categoria: "publica"
+            },
+            {
+                nombre: "Negociaciones Incompatibles con la Función Pública",
+                articulo: "265 del Código Penal Argentino",
+                elementos: [
+                    "Funcionario público como autor",
+                    "Interés personal en operaciones vinculadas a su función",
+                    "Abuso de información privilegiada",
+                    "Beneficio económico indebido"
+                ],
+                pena: "Prisión de 6 meses a 3 años e inhabilitación especial",
+                ejemplo: "Un funcionario de obras públicas adquiere terrenos que sabe serán expropiados para la construcción de una autopista, obteniendo un beneficio económico indebido.",
+                icono: "📊",
+                categoria: "publica"
+            },
+            {
+                nombre: "Enriquecimiento Ilícito de Funcionarios",
+                articulo: "268 del Código Penal Argentino",
+                elementos: [
+                    "Funcionario público como autor",
+                    "Incremento patrimonial injustificado",
+                    "Desproporción entre ingresos y patrimonio adquirido",
+                    "Incumplimiento del deber de declarar bienes"
+                ],
+                pena: "Prisión de 2 a 6 años, inhabilitación y comiso",
+                ejemplo: "Un funcionario de bajo rango adquiere múltiples propiedades de lujo sin que sus ingresos legítimos puedan explicar dicha adquisición.",
+                icono: "🏢",
+                categoria: "publica"
+            },
+            
+            // Delitos sexuales
+            {
+                nombre: "Abuso Sexual Simple",
+                articulo: "119 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Acceso carnal por vía oral, anal o vaginal",
+                    "Sin consentimiento de la víctima",
+                    "Mediando violencia, amenaza, abuso de poder o aprovechamiento de incapacidad",
+                    "Sin requerirse penetración completa"
+                ],
+                pena: "Prisión de 6 meses a 4 años",
+                ejemplo: "Un jefe amenaza con despedir a su empleada si no accede a mantener relaciones sexuales con él. La conducta configura abuso sexual por mediación de amenaza y abuso de poder.",
+                icono: "🚫",
+                categoria: "sexuales"
+            },
+            {
+                nombre: "Abuso Sexual con Acceso Carnal",
+                articulo: "119 del Código Penal Argentino",
+                elementos: [
+                    "Penetración vaginal, anal o bucal",
+                    "Mediando violencia, amenaza o abuso de poder",
+                    "Sin consentimiento de la víctima",
+                    "Gravedad por el acceso carnal"
+                ],
+                pena: "Prisión de 3 a 10 años",
+                ejemplo: "Un sujeto droga a una persona en una fiesta y, aprovechando su estado de inconciencia, mantiene relaciones sexuales con ella. La conducta configura abuso sexual con acceso carnal.",
+                icono: "🚫",
+                categoria: "sexuales"
+            },
+            {
+                nombre: "Violación",
+                articulo: "119 del Código Penal Argentino (según circunstancias)",
+                elementos: [
+                    "Acceso carnal por vía vaginal, anal o bucal",
+                    "Mediando violencia o grave intimidación",
+                    "Particular gravedad del medio comisivo",
+                    "Es una figura agravada de abuso sexual"
+                ],
+                pena: "Prisión de 6 a 15 años",
+                ejemplo: "Un individuo amenaza con un arma blanca a una persona para que se suicide, convenciéndola de que es la única solución a sus problemas.",
+                icono: "🚫",
+                categoria: "sexuales"
+            },
+            {
+                nombre: "Acoso Sexual",
+                articulo: "119 bis del Código Penal Argentino",
+                elementos: [
+                    "Solicitud de favores sexuales",
+                    "Por parte de quien tiene autoridad sobre la víctima",
+                    "En el ámbito laboral, educativo o de dependencia similar",
+                    "Con carácter prevalente"
+                ],
+                pena: "Prisión de 6 meses a 2 años",
+                ejemplo: "Un profesor exige a un alumno que acceda a sus requerimientos sexuales a cambio de aprobar una materia. La conducta configura acoso sexual en el ámbito educativo.",
+                icono: "🚫",
+                categoria: "sexuales"
+            },
+            {
+                nombre: "Proxenetismo",
+                articulo: "125 bis del Código Penal Argentino",
+                elementos: [
+                    "Promover o facilitar la prostitución ajena",
+                    "Con ánimo de lucro",
+                    "Sin empleo de violencia o intimidación",
+                    "Explotación de la prostitución"
+                ],
+                pena: "Prisión de 3 a 6 años",
+                ejemplo: "Un sujeto alquila departamentos para que trabajen prostitutas, cobrando porcentaje de sus ganancias.",
+                icono: "🚫",
+                categoria: "sexuales"
+            },
+            
+            // Delitos contra el honor
+            {
+                nombre: "Calumnias",
+                articulo: "109 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Imputar falsamente a alguien un delito",
+                    "Falsedad: La imputación debe ser conscientemente falsa",
+                    "Forma: Puede ser mediante denuncia, querella o publicación",
+                    "Objeto: Debe ser una persona determinada o determinable"
+                ],
+                pena: "Prisión de 1 mes a 2 años",
+                ejemplo: "Carlos acusa falsamente a su vecino de haber cometido un robo, presentando una denuncia ante la policía con conocimiento de que la imputación es falsa. Esta acción constituye el delito de calumnias.",
+                icono: "🗣️",
+                categoria: "honor"
+            },
+            {
+                nombre: "Injurias",
+                articulo: "110 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Imputar a alguien un hecho o cualidad deshonrosa",
+                    "Capaz de afectar su honor o reputación",
+                    "Determinación o determinabilidad del ofendido",
+                    "Puede ser verbal, escrita o por gestos"
+                ],
+                pena: "Multa o prisión de 1 mes a 1 año",
+                ejemplo: "En una discusión pública, una persona acusa a otra de ser un estafador, sin tener fundamento para tal afirmación. La acción constituye injurias.",
+                icono: "🗣️",
+                categoria: "honor"
+            },
+            {
+                nombre: "Difamación",
+                articulo: "109 y 110 del Código Penal Argentino",
+                elementos: [
+                    "Deshonrar o desacreditar a alguien",
+                    "Ante terceros o públicamente",
+                    "Imputación de hechos falsos o deshonrosos",
+                    "Daño a la reputación"
+                ],
+                pena: "Prisión de 1 a 3 años",
+                ejemplo: "Una persona publica en redes sociales información falsa sobre un comerciante, afirmando que estafa a sus clientes.",
+                icono: "📢",
+                categoria: "honor"
+            },
+            
+            // Delitos contra la seguridad pública
+            {
+                nombre: "Portación Ilegal de Arma de Fuego",
+                articulo: "189 bis del Código Penal Argentino",
+                elementos: [
+                    "Portación de arma de fuego",
+                    "Sin la autorización correspondiente",
+                    "En lugar público o de acceso público",
+                    "Potencial peligro para la seguridad colectiva"
+                ],
+                pena: "Prisión de 1 a 4 años",
+                ejemplo: "Un individuo es detenido mientras circula por la vía pública con un revólver en su cintura, sin poseer la tenencia ni portación habilitante. Su conducta configura portación ilegal de arma de fuego.",
+                icono: "🔫",
+                categoria: "seguridad"
+            },
+            {
+                nombre: "Tenencia Ilegal de Arma de Fuego",
+                articulo: "189 bis del Código Penal Argentino",
+                elementos: [
+                    "Posesión de arma de fuego",
+                    "Sin autorización legal",
+                    "En domicilio particular o lugar privado",
+                    "Peligro potencial para la seguridad"
+                ],
+                pena: "Prisión de 6 meses a 3 años",
+                ejemplo: "La policía allana una vivienda y encuentra un arma de fuego oculta, sin que el morador posea la autorización correspondiente para tenerla. Configura tenencia ilegal de arma de fuego.",
+                icono: "🔫",
+                categoria: "seguridad"
+            },
+            {
+                nombre: "Incendio",
+                articulo: "186 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Provocar un incendio",
+                    "Objeto: Bien mueble o inmueble",
+                    "Peligro común para las personas",
+                    "Dolo de incendiar"
+                ],
+                pena: "Prisión de 3 a 10 años",
+                ejemplo: "Un sujeto prende fuego intencionalmente a un edificio deshabitado, pero el incendio se propaga a construcciones vecinas poniendo en peligro a los habitantes. La acción constituye incendio.",
+                icono: "🔥",
+                categoria: "seguridad"
+            },
+            {
+                nombre: "Atentado contra Medios de Transporte",
+                articulo: "194 del Código Penal Argentino",
+                elementos: [
+                    "Conducta: Atentar contra transporte público",
+                    "Medios: Ferrocarril, nave, aeronave, etc.",
+                    "Peligro para la seguridad del transporte",
+                    "Dolo de atentar"
+                ],
+                pena: "Prisión de 3 a 10 años",
+                ejemplo: "Un sujeto coloca obstáculos en la vía férrea para descarrilar un tren. Su acción constituye atentado contra medios de transporte.",
+                icono: "🚆",
+                categoria: "seguridad"
+            },
+            
+            // Delitos contra la familia
+            {
+                nombre: "Bigamia",
+                articulo: "134 del Código Penal Argentino",
+                elementos: [
+                    "Contraer segundo matrimonio",
+                    "Sin haber disuelto el primero",
+                    "Conocimiento de la existencia del vínculo anterior",
+                    "Inscripción en registro civil"
+                ],
+                pena: "Prisión de 1 a 4 años",
+                ejemplo: "Un hombre casado contrae matrimonio con otra mujer sin haber divorciado de su primera esposa.",
+                icono: "💔",
+                categoria: "familia"
+            },
+            {
+                nombre: "Sustracción de Menores",
+                articulo: "146 del Código Penal Argentino",
+                elementos: [
+                    "Sustraer o retener a un menor",
+                    "Sin consentimiento de quien ejerce la guarda",
+                    "Menor de 10 años",
+                    "Finalidad: Privar del ejercicio de la patria potestad"
+                ],
+                pena: "Prisión de 1 a 4 años",
+                ejemplo: "Un padre separado se lleva a su hijo sin consentimiento de la madre, quien tiene la custodia, y lo oculta para privarla de su compañía.",
+                icono: "👶",
+                categoria: "familia"
+            },
+            {
+                nombre: "Violación de Domicilio",
+                articulo: "150 del Código Penal Argentino",
+                elementos: [
+                    "Ingresar o permanecer en morada ajena",
+                    "Sin consentimiento del morador",
+                    "Contra la voluntad expresa o tácita",
+                    "Dolo de violar la intimidad domiciliaria"
+                ],
+                pena: "Prisión de 1 mes a 2 años",
+                ejemplo: "Un sujeto ingresa a una vivienda aprovechando que la puerta estaba abierta, contra la voluntad de sus moradores.",
+                icono: "🏠",
+                categoria: "familia"
+            },
+            
+            // Delitos contra la fe pública
+            {
+                nombre: "Falsificación de Documentos",
+                articulo: "292 del Código Penal Argentino",
+                elementos: [
+                    "Falsificar documento público o privado",
+                    "Con ánimo de darle apariencia de auténtico",
+                    "Capaz de engañar a terceros",
+                    "Potencial perjuicio para la fe pública"
+                ],
+                pena: "Prisión de 1 a 6 años",
+                ejemplo: "Un sujeto altera su título universitario para hacer parecer que tiene una carrera que realmente no completó.",
+                icono: "📄",
+                categoria: "fe"
+            },
+            {
+                nombre: "Uso de Documento Falso",
+                articulo: "293 del Código Penal Argentino",
+                elementos: [
+                    "Utilizar documento falso",
+                    "Con conocimiento de su falsedad",
+                    "Con ánimo de hacerlo valer como verdadero",
+                    "En perjuicio de terceros o de la administración"
+                ],
+                pena: "Prisión de 6 meses a 3 años",
+                ejemplo: "Una persona utiliza un documento de identidad falso para abrir una cuenta bancaria.",
+                icono: "📄",
+                categoria: "fe"
+            },
+            {
+                nombre: "Falsificación de Moneda",
+                articulo: "277 del Código Penal Argentino",
+                elementos: [
+                    "Fabricar o alterar moneda",
+                    "Con ánimo de ponerla en circulación",
+                    "Imitación capaz de engañar",
+                    "Lesión a la confianza en el signo monetario"
+                ],
+                pena: "Prisión de 3 a 10 años",
+                ejemplo: "Una banda criminal imprime billetes de alta denominación con equipos de impresión profesionales.",
+                icono: "💰",
+                categoria: "fe"
+            }
+        ];
+
+        // Elementos DOM
+        const delitoNombre = document.getElementById('delito-nombre');
+        const delitoArticulo = document.getElementById('delito-articulo');
+        const delitoElementos = document.getElementById('delito-elementos');
+        const delitoPena = document.getElementById('delito-pena');
+        const delitoEjemplo = document.getElementById('delito-ejemplo');
+        const delitoIcono = document.querySelector('.delito-icon');
+        const btnSiguiente = document.getElementById('btn-siguiente');
+        const btnGlosario = document.getElementById('btn-glosario');
+        const btnFiltrar = document.getElementById('btn-filtrar');
+        const btnEstadisticas = document.getElementById('btn-estadisticas');
+        const btnModoEstudio = document.getElementById('btn-modo-estudio');
+        const btnAleatorio = document.getElementById('btn-aleatorio');
+        const btnCompartir = document.getElementById('btn-compartir');
+        const glosario = document.getElementById('glosario');
+        const filterSection = document.getElementById('filter-section');
+        const statsCard = document.getElementById('stats-card');
+        const modoEstudioBanner = document.getElementById('modo-estudio');
+        const themeToggle = document.getElementById('theme-toggle');
+        const filterOptions = document.querySelectorAll('.filter-option');
+        
+        // Variables de estado
+        let modoEstudio = false;
+        let filtroCategoria = 'todos';
+        let delitosFiltrados = [...delitos];
+        
+        // Función para obtener un delito aleatorio
+        function obtenerDelitoAleatorio() {
+            const indice = Math.floor(Math.random() * delitosFiltrados.length);
+            return delitosFiltrados[indice];
+        }
+
+        // Función para mostrar un delito en la página
+        function mostrarDelito(delito) {
+            delitoNombre.textContent = delito.nombre;
+            delitoArticulo.textContent = delito.articulo;
+            delitoPena.textContent = delito.pena;
+            delitoEjemplo.innerHTML = `<p>${delito.ejemplo}</p>`;
+            delitoIcono.textContent = delito.icono;
+            
+            // Limpiar y agregar elementos
+            delitoElementos.innerHTML = '';
+            delito.elementos.forEach(elemento => {
+                const li = document.createElement('li');
+                li.textContent = elemento;
+                delitoElementos.appendChild(li);
+            });
+            
+            // Reiniciar flashcards si está en modo estudio
+            if (modoEstudio) {
+                document.querySelectorAll('.flashcard').forEach(card => {
+                    card.classList.remove('activo');
+                });
+            } else {
+                document.querySelectorAll('.flashcard').forEach(card => {
+                    card.classList.add('activo');
+                });
+            }
+        }
+
+        // Función para cambiar al siguiente delito
+        function siguienteDelito() {
+            const delito = obtenerDelitoAleatorio();
+            mostrarDelito(delito);
+            glosario.style.display = 'none';
+        }
+
+        // Función para alternar la visibilidad del glosario
+        function toggleGlosario() {
+            if (glosario.style.display === 'block') {
+                glosario.style.display = 'none';
+                btnGlosario.innerHTML = '<i class="fas fa-book"></i> Ver glosario relacionado';
+            } else {
+                glosario.style.display = 'block';
+                btnGlosario.innerHTML = '<i class="fas fa-times"></i> Ocultar glosario';
+            }
+        }
+
+        // Función para alternar el modo de estudio
+        function toggleModoEstudio() {
+            modoEstudio = !modoEstudio;
+            
+            if (modoEstudio) {
+                btnModoEstudio.innerHTML = '<i class="fas fa-times"></i> Salir del modo estudio';
+                btnModoEstudio.classList.add('accent');
+                modoEstudioBanner.style.display = 'block';
+                
+                // Ocultar contenido de flashcards
+                document.querySelectorAll('.flashcard').forEach(card => {
+                    card.classList.remove('activo');
+                });
+            } else {
+                btnModoEstudio.innerHTML = '<i class="fas fa-graduation-cap"></i> Modo estudio';
+                btnModoEstudio.classList.remove('accent');
+                modoEstudioBanner.style.display = 'none';
+                
+                // Mostrar contenido de flashcards
+                document.querySelectorAll('.flashcard').forEach(card => {
+                    card.classList.add('activo');
+                });
+            }
+        }
+
+        // Función para alternar tema claro/oscuro
+        function toggleTema() {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️';
+                themeToggle.title = 'Cambiar a modo claro';
+            } else {
+                themeToggle.textContent = '🌙';
+                themeToggle.title = 'Cambiar a modo oscuro';
+            }
+        }
+
+        // Función para mostrar/ocultar filtros
+        function toggleFiltros() {
+            if (filterSection.style.display === 'block') {
+                filterSection.style.display = 'none';
+                btnFiltrar.innerHTML = '<i class="fas fa-filter"></i> Filtrar delitos';
+            } else {
+                filterSection.style.display = 'block';
+                btnFiltrar.innerHTML = '<i class="fas fa-times"></i> Ocultar filtros';
+            }
+        }
+
+        // Función para mostrar/ocultar estadísticas
+        function toggleEstadisticas() {
+            if (statsCard.style.display === 'block') {
+                statsCard.style.display = 'none';
+                btnEstadisticas.innerHTML = '<i class="fas fa-chart-bar"></i> Ver estadísticas';
+            } else {
+                statsCard.style.display = 'block';
+                btnEstadisticas.innerHTML = '<i class="fas fa-times"></i> Ocultar estadísticas';
+            }
+        }
+
+        // Función para aplicar filtro
+        function aplicarFiltro(categoria) {
+            filtroCategoria = categoria;
+            
+            // Actualizar botones de filtro
+            filterOptions.forEach(option => {
+                if (option.dataset.categoria === categoria) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+            
+            // Filtrar delitos
+            if (categoria === 'todos') {
+                delitosFiltrados = [...delitos];
+            } else {
+                delitosFiltrados = delitos.filter(delito => delito.categoria === categoria);
+            }
+            
+            // Mostrar un delito aleatorio del filtro aplicado
+            siguienteDelito();
+        }
+
+        // Función para compartir
+        function compartirDelito() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Delito del Día',
+                    text: `Hoy estoy repasando: ${delitoNombre.textContent} - ${delitoArticulo.textContent}`,
+                    url: window.location.href
+                })
+                .then(() => console.log('Contenido compartido exitosamente'))
+                .catch((error) => console.log('Error al compartir:', error));
+            } else {
+                alert('Función de compartir no compatible en este navegador. Puedes copiar el enlace manualmente.');
+            }
+        }
+
+        // Event listeners
+        btnSiguiente.addEventListener('click', siguienteDelito);
+        btnGlosario.addEventListener('click', toggleGlosario);
+        btnFiltrar.addEventListener('click', toggleFiltros);
+        btnEstadisticas.addEventListener('click', toggleEstadisticas);
+        btnModoEstudio.addEventListener('click', toggleModoEstudio);
+        btnAleatorio.addEventListener('click', siguienteDelito);
+        btnCompartir.addEventListener('click', compartirDelito);
+        themeToggle.addEventListener('click', toggleTema);
+        
+        // Event listeners para filtros
+        filterOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                aplicarFiltro(option.dataset.categoria);
+            });
+        });
+        
+        // Event listeners para flashcards
+        document.querySelectorAll('.flashcard .prompt').forEach(prompt => {
+            prompt.addEventListener('click', () => {
+                prompt.parentElement.classList.add('activo');
+            });
+        });
+
+        // Inicializar con un delito aleatorio al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            const delitoInicial = obtenerDelitoAleatorio();
+            mostrarDelito(delitoInicial);
+            
+            // Inicializar tooltips
+            themeToggle.title = 'Cambiar a modo oscuro';
+        });
+    </script>
+</body>
+</html>
